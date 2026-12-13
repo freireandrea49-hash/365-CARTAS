@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>365 Cartas</title>
+<meta name="claude:search" content="Una app para crear cartas personalizadas para Navidad, Año Nuevo, cumpleaños, cumplemeses o porque sí. Respondes preguntas sobre la persona y la app escribe una carta que se envía con un link. Diseño de sobre y papel de carta con colores según la ocasión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7f2;--ink:#2a1f24;--c1:#c2185b;--c2:#ffd6e0;--c3:#ffb703;--paper:#fffdf8;--soft:#7a6a70}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;transition:background .4s}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:0 22px;font-weight:800}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.btn{background:var(--c1);color:#fff}
+.ghost{background:transparent;color:var(--c1);border:2px solid var(--c1)}
+.link{background:none;color:var(--soft);text-decoration:underline;padding:0 8px}
+.hidden{display:none!important}
+main{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+header.top{background:var(--c1);color:#fff;padding:28px 16px 90px;text-align:center;transition:background .4s}
+header.top h1{font:700 clamp(44px,9vw,64px)/1 Caveat,cursive;margin:0}
+header.top p{margin:8px auto 0;max-width:30em;opacity:.95}
+.env{width:min(320px,80vw);aspect-ratio:3/2;margin:-70px auto 20px;position:relative}
+.env svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+h2{font:700 34px/1.1 Caveat,cursive;margin:8px 0 14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.occ{display:flex;align-items:center;gap:12px;text-align:left;border-radius:18px;padding:16px;min-height:76px;color:#fff;font-weight:800;font-size:18px}
+.occ span.i{font-size:30px;line-height:1}
+.occ small{display:block;font-weight:600;font-size:14px;opacity:.9}
+.card{background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.bar{height:10px;background:var(--c2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--c1);border-radius:99px;transition:width .3s}
+.qn{color:var(--soft);font-size:14px;font-weight:700}
+.qt{font:700 30px/1.15 Caveat,cursive;margin:6px 0 6px}
+.qh{color:var(--soft);font-size:15px;margin:0 0 12px}
+.qa{width:100%;border:2px solid var(--c2);border-radius:14px;padding:14px;font-size:17px;background:#fff;resize:vertical;min-height:56px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:40px;padding:0 14px;background:var(--c2);color:var(--ink);font-weight:600;font-size:15px}
+.paper{background:var(--paper);border-radius:6px;padding:clamp(22px,5vw,44px);box-shadow:0 14px 40px rgba(0,0,0,.14);position:relative;border-top:10px solid var(--c1);background-image:repeating-linear-gradient(transparent 0 35px,rgba(0,0,0,.05) 35px 36px)}
+.letter{font:500 clamp(22px,4.6vw,27px)/36px Caveat,cursive;white-space:pre-wrap;margin:0}
+.paper .deco{position:absolute;top:-28px;right:18px;font-size:44px}
+textarea.edit{width:100%;min-height:420px;font:500 22px/34px Caveat,cursive;border:2px dashed var(--c1);border-radius:8px;padding:12px;background:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tools button{flex:1 1 180px}
+.note{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
+.share{background:var(--c2);border-radius:18px;padding:18px;margin-top:14px}
+.share input{width:100%;border:0;border-radius:10px;padding:12px;font-size:15px;background:#fff}
+.share a.wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#25d366;color:#fff;font-weight:800;text-decoration:none;flex:1 1 180px}
+.open{display:grid;place-items:center;min-height:100vh;padding:20px;text-align:center}
+.open .env{margin:20px auto;cursor:pointer;width:min(380px,86vw)}
+.open .to{font:700 40px/1.1 Caveat,cursive;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;z-index:9}
+.reveal{animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.flap{transform-origin:50% 0;transition:transform .6s}
+.opened .flap{transform:scaleY(-1)}
+.fall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fall span{position:absolute;top:-40px;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.above{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<div class="fall" id="fall"></div>
+
+<!-- Inicio -->
+<section id="vHome" class="above">
+  <header class="top"><h1>365 Cartas</h1><p>Responde unas preguntas sobre esa persona especial y te escribo una carta para enviársela con un link.</p></header>
+  <div class="env" id="envHome"></div>
+  <main>
+    <h2>¿Para qué ocasión es tu carta?</h2>
+    <div class="grid" id="occs"></div>
+    <p class="note" id="draftNote"></p>
+  </main>
+</section>
+
+<!-- Preguntas -->
+<section id="vQ" class="above hidden">
+  <main>
+    <div class="row" style="margin:6px 0 14px"><button class="link" id="qHome">← Cambiar ocasión</button><span class="qn" id="qOcc"></span></div>
+    <div class="card">
+      <div class="bar"><i id="qBar"></i></div>
+      <div class="qn" id="qNum"></div>
+      <label class="qt" for="qInput" id="qText"></label>
+      <p class="qh" id="qHelp"></p>
+      <textarea class="qa" id="qInput" rows="2"></textarea>
+      <div class="chips" id="qChips"></div>
+      <div class="row">
+        <button class="ghost" id="qBack">Atrás</button>
+        <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="link" id="qSkip">Saltar</button><button class="btn" id="qNext">Siguiente</button></span>
+      </div>
+    </div>
+    <p class="note">Puedes saltar las preguntas que no quieras. Mientras más respondas, más personal queda la carta.</p>
+  </main>
+</section>
+
+<!-- Carta generada -->
+<section id="vL" class="above hidden">
+  <main>
+    <div class="row" style="margin:6px 0 30px"><button class="link" id="lBack">← Volver a las preguntas</button><button class="link" id="lNew">Empezar otra carta</button></div>
+    <div class="paper reveal" id="lPaper"><span class="deco" id="lDeco"></span><p class="letter" id="lText"></p><textarea class="edit hidden" id="lEdit" aria-label="Editar carta"></textarea></div>
+    <div class="tools">
+      <button class="ghost" id="lOther">✨ Otra versión</button>
+      <button class="ghost" id="lEditBtn">✏️ Editar a mano</button>
+      <button class="ghost" id="lPreview">💌 Ver cómo la recibirá</button>
+    </div>
+    <div class="share">
+      <h2 style="margin-top:0">Envíala</h2>
+      <button class="btn" id="lMake" style="width:100%">Crear link de la carta</button>
+      <div id="lShare" class="hidden">
+        <input id="lUrl" readonly aria-label="Link de la carta">
+        <div class="tools" style="margin-bottom:0"><button class="btn" id="lCopy">Copiar link</button><a class="wa" id="lWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+        <p class="note">La carta va guardada dentro del link. Nadie más la ve a menos que tú le envíes ese link.</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- Carta recibida -->
+<section id="vR" class="above hidden">
+  <div class="open" id="rClosed">
+    <div>
+      <p class="note">Tienes una carta 💌</p>
+      <p class="to" id="rTo"></p>
+      <div class="env" id="envR" role="button" tabindex="0" aria-label="Abrir la carta"></div>
+      <button class="btn" id="rOpen">Abrir la carta</button>
+    </div>
+  </div>
+  <main id="rOpened" class="hidden">
+    <div style="height:40px"></div>
+    <div class="paper reveal"><span class="deco" id="rDeco"></span><p class="letter" id="rText"></p></div>
+    <div class="tools" style="justify-content:center"><button class="btn" id="rMine">Escribir mi propia carta</button><button class="ghost hidden" id="rBackEdit">← Volver a editar</button></div>
+  </main>
+</section>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const OCC={
+  navidad:{n:'Navidad',i:'🎄',s:'Para desear una feliz Navidad',c1:'#0f6b3a',c2:'#d9f0e1',c3:'#e63946',bg:'#f3faf5',fall:['❄️','✨','⭐']},
+  anio:{n:'Año Nuevo',i:'🥂',s:'Para empezar el año juntos',c1:'#1d2b64',c2:'#f6e7b4',c3:'#e9b824',bg:'#f7f5ee',fall:['✨','🎉','⭐']},
+  cumple:{n:'Cumpleaños',i:'🎂',s:'Para su día especial',c1:'#e0447c',c2:'#ffe1ec',c3:'#ffb703',bg:'#fff5f8',fall:['🎈','🎉','✨']},
+  meses:{n:'Cumplemeses',i:'💞',s:'Para celebrar un mes más juntos',c1:'#a4133c',c2:'#ffd6e0',c3:'#ff8fab',bg:'#fff4f6',fall:['💗','💕','🌹']},
+  porque:{n:'Porque sí',i:'🌻',s:'Sin motivo, solo por cariño',c1:'#d97706',c2:'#fdeccb',c3:'#16a34a',bg:'#fffaf0',fall:['🌻','✨','🌼']},
+  escribir:{n:'Solo quería escribirte',i:'✉️',s:'Para decir lo que sientes',c1:'#5b4bc4',c2:'#e5e0ff',c3:'#f59e0b',bg:'#f7f5ff',fall:['💜','✨','🕊️']}
+};
+// 20 preguntas
+const Q=[
+ {k:'nombre',t:'¿Cómo se llama la persona que recibirá la carta?',h:'Su nombre, como quieres que aparezca.',req:1},
+ {k:'apodo',t:'¿Cómo le dices de cariño?',h:'Un apodo, un diminutivo o como le llamas en casa.',ch:['Mi vida','Mamita','Papito','Hermanita','Mi amor','Mi gordo']},
+ {k:'yo',t:'¿Cómo quieres firmar la carta?',h:'Tu nombre o como esa persona te dice a ti.',req:1},
+ {k:'rel',t:'¿Qué es esa persona para ti?',h:'Por ejemplo: mi mamá, mi hermano, mi novio, mi mejor amiga.',ch:['mi mamá','mi papá','mi hermana','mi hermano','mi abuelita','mi pareja','mi mejor amiga','mi prima']},
+ {k:'tiempo',t:'¿Hace cuánto se conocen?',h:'Por ejemplo: toda la vida, 5 años, desde el colegio.',tm:'¿Cuántos meses cumplen juntos?',hm:'Por ejemplo: 6, 11, 18.'},
+ {k:'conocer',t:'¿Cómo se conocieron o cuál es tu primer recuerdo con esa persona?',h:'Cuéntalo como si se lo dijeras en persona.'},
+ {k:'recuerdo',t:'¿Cuál es tu recuerdo favorito juntos?',h:'Un viaje, una tarde, una conversación, una travesura.'},
+ {k:'admiro',t:'¿Qué es lo que más admiras de esa persona?',h:'Por ejemplo: su fuerza, cómo cuida a todos, su paciencia.'},
+ {k:'palabras',t:'Descríbela en tres palabras',h:'Separadas por comas. Por ejemplo: alegre, terca, generosa.'},
+ {k:'risa',t:'¿Qué cosa suya siempre te hace reír?',h:'Un chiste, una cara, una frase que repite.'},
+ {k:'mania',t:'¿Qué manía o costumbre suya te encanta?',h:'Por ejemplo: cantar mientras cocina, llegar siempre tarde.'},
+ {k:'comida',t:'¿Cuál es su comida o antojo favorito?',h:'Por ejemplo: el encebollado, el chocolate, las papas fritas.'},
+ {k:'cancion',t:'¿Qué canción te recuerda a esa persona?',h:'Nombre de la canción o del artista.'},
+ {k:'lugar',t:'¿Hay un lugar especial para ustedes dos?',h:'Una ciudad, una playa, la cocina de la casa, un parque.'},
+ {k:'ensena',t:'¿Qué te ha enseñado esa persona?',h:'Por ejemplo: a no rendirme, a reírme de mis errores.'},
+ {k:'apoyo',t:'¿Cuándo estuvo para ti cuando más lo necesitabas?',h:'Un momento difícil en el que te acompañó.'},
+ {k:'sueno',t:'¿Qué sueño o meta tiene esa persona?',h:'Algo que quiere lograr y que tú quieres verle cumplir.'},
+ {k:'deseo',t:'¿Qué le deseas de corazón?',h:'Para esta Navidad, este año, este nuevo cumpleaños o simplemente para su vida.'},
+ {k:'plan',t:'¿Qué te gustaría hacer con esa persona pronto?',h:'Por ejemplo: un viaje, una cena, una tarde de películas.'},
+ {k:'secreto',t:'¿Qué es eso que nunca le has dicho o que quieres que sepa sí o sí?',h:'Este es el corazón de la carta. Sin miedo.'}
+];
+
+let st={occ:null,a:{},i:0,seed:1,edited:null};
+try{const d=JSON.parse(localStorage.getItem('365cartas')||'null');if(d&&d.a)st=Object.assign(st,d)}catch(e){}
+const save=()=>{try{localStorage.setItem('365cartas',JSON.stringify(st))}catch(e){}};
+
+// ---------- utilidades de texto ----------
+let rnd;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const clean=s=>(s||'').trim().replace(/[.\s]+$/,'');
+const lc=s=>{s=clean(s);return s.includes(' ')&&/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(s)?s[0].toLowerCase()+s.slice(1):s};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const tu=s=>s.replace(/^su /i,'tu ').replace(/^sus /i,'tus ');
+const has=k=>clean(st.a[k]).length>0;
+
+function generar(){
+  rnd=rng(st.seed*7919+3);
+  const a=st.a,o=st.occ;
+  const nom=clean(a.nombre)||'ti',ap=clean(a.apodo)||nom,yo=clean(a.yo);
+  const rel=lc(a.rel),tiempo=lc(a.tiempo);
+  const P=[];
+  // saludo
+  P.push(pick([`${ap}:`,`Hola, ${ap}:`,`Para ti, ${ap}:`,`${ap} de mi corazón:`]));
+  // apertura por ocasión
+  const meses=clean(a.tiempo).replace(/\D/g,'');
+  const AP={
+   navidad:[`Llegó otra Navidad y no quería que pasara sin decirte, con calma y por escrito, todo lo que significas para mí.`,`Entre luces, abrazos y comida rica, me puse a pensar en lo que más agradezco este año, y apareciste tú.`,`Dicen que la Navidad es para estar con quienes más queremos. Por eso esta carta es para ti.`],
+   anio:[`Se termina un año y empieza otro, y antes de que suenen las doce quiero que sepas lo importante que eres para mí.`,`Antes de hacer mi lista de propósitos, quise empezar el año agradeciendo lo más bonito que tengo: personas como tú.`,`Un año más se va, y de todo lo que me deja, tenerte cerca es lo que más quiero guardar.`],
+   cumple:[`¡Feliz cumpleaños! Hoy es tu día, y quise regalarte algo que no se compra: estas palabras escritas con todo mi cariño.`,`Hoy celebramos que llegaste al mundo, y sinceramente el mundo es mucho mejor contigo en él. ¡Feliz cumpleaños!`,`Otro año de vida para ti, y otro año en el que agradezco tenerte. ¡Feliz, feliz cumpleaños!`],
+   meses:[meses?`Hoy cumplimos ${meses} ${meses==='1'?'mes':'meses'} juntos y todavía me sorprende lo feliz que me haces.`:`Hoy cumplimos un mes más juntos y todavía me sorprende lo feliz que me haces.`,meses?`${meses} ${meses==='1'?'mes':'meses'}. Parece poco cuando lo escribo, pero se siente como si te conociera de toda la vida.`:`Un mes más a tu lado, y cada uno se siente mejor que el anterior.`,`Feliz cumplemés, amor. Quería celebrar este día escribiéndote lo que a veces no me sale decir en voz alta.`],
+   porque:[`No es Navidad, ni tu cumpleaños, ni ninguna fecha especial. Te escribo porque sí, porque te quiero y porque me nació.`,`Esta carta no tiene motivo. Bueno, sí tiene uno: tú.`,`Hoy me acordé de ti sin razón aparente y pensé que era el momento perfecto para escribirte.`],
+   escribir:[`Hace tiempo que quería escribirte. Hay cosas que se dicen mejor con calma, en papel, y estas son algunas de ellas.`,`Quería escribirte porque a veces el día a día no nos deja decirnos lo importante.`,`Te escribo esta carta para que tengas, por escrito, algo que sé desde hace mucho.`]
+  };
+  let ap1=pick(AP[o]);
+  if(rel&&o!=='meses')ap1+=' '+pick([`Ser ${rel} no es poca cosa, y tú lo haces de una forma única.`,`Tenerte como ${rel} es uno de los regalos más grandes de mi vida.`,`Qué suerte tengo de que seas ${rel}.`]);
+  P.push(ap1);
+  // historia
+  let h=[];
+  if(has('tiempo')&&o!=='meses')h.push(/vida/i.test(tiempo)?pick([`Te conozco de toda la vida, y cada día te quiero más.`,`Toda una vida juntos, y no cambiaría nada.`]):/^desde/i.test(tiempo)?pick([`Nos conocemos ${tiempo}, y cada día te quiero más.`]):pick([`Llevamos ${tiempo} en la vida del otro, y no cambiaría nada.`,`Ya son ${tiempo} a tu lado, y cada día te quiero más.`]));
+  if(has('conocer'))h.push(pick([`Todavía recuerdo cómo empezó todo: ${lc(a.conocer)}.`,`A veces pienso en el principio, ${lc(a.conocer)}, y sonrío sin darme cuenta.`]));
+  if(has('recuerdo'))h.push(pick([`Si tuviera que elegir un recuerdo contigo, sería ${lc(a.recuerdo)}. Lo guardo como un tesoro.`,`Uno de mis recuerdos favoritos es ${lc(a.recuerdo)}. Cada vez que lo pienso me vuelve la alegría de ese momento.`,`Nunca voy a olvidar ${lc(a.recuerdo)}.`]));
+  if(h.length)P.push(h.join(' '));
+  // cómo es
+  h=[];
+  if(has('admiro'))h.push(pick([`Lo que más admiro de ti es ${tu(lc(a.admiro))}.`,`Admiro muchísimo ${tu(lc(a.admiro))}, aunque no te lo diga seguido.`,`Siempre me ha inspirado ${tu(lc(a.admiro))}.`]));
+  if(has('palabras')){const w=clean(a.palabras).split(/\s*,\s*|\s+y\s+/).filter(Boolean).map(x=>x.toLowerCase());const l=w.length>1?w.slice(0,-1).join(', ')+' y '+w[w.length-1]:w[0];h.push(pick([`Si alguien me pidiera describirte, diría: ${l}. Aunque ninguna palabra te alcanza del todo.`,`${cap(l)}: así te veo yo, y así te quiero.`]))}
+  if(has('risa'))h.push(pick([`Y no puedo dejar de mencionar ${tu(lc(a.risa))}: siempre me sacas una carcajada.`,`Me haces reír como nadie, sobre todo con ${tu(lc(a.risa))}.`]));
+  if(has('mania'))h.push(pick([`Y eso de ${tu(lc(a.mania))}... me encanta, no cambies nunca.`,`Hasta eso de ${tu(lc(a.mania))} me parece adorable.`]));
+  if(h.length)P.push(h.join(' '));
+  // gratitud
+  h=[];
+  if(has('apoyo'))h.push(pick([`Nunca te he agradecido lo suficiente por estar ahí ${lc(a.apoyo)}. Eso no se olvida.`,`Todavía me acuerdo de ${lc(a.apoyo)}, y de cómo estuviste para mí. Qué suerte tengo de tenerte.`.replace(/ de el /,' del ')]));
+  if(has('ensena'))h.push(pick([`Gracias a ti aprendí ${lc(a.ensena)}, y eso me lo llevo para siempre.`,`Me enseñaste ${lc(a.ensena)}, y es de las lecciones más bonitas que tengo.`]));
+  if(h.length)P.push(h.join(' '));
+  // detalles
+  h=[];
+  if(has('cancion'))h.push(pick([`Cada vez que suena "${clean(a.cancion)}" pienso en ti.`,`"${clean(a.cancion)}" ya no es solo una canción: es tu canción.`]));
+  if(has('lugar'))h.push(pick([`Y ${clean(a.lugar)} siempre va a ser nuestro lugar.`,`Tengo ganas de volver a ${clean(a.lugar)} contigo.`]));
+  if(has('comida'))h.push(pick([`Te debo ${lc(a.comida)}, y esa deuda pienso pagarla pronto.`,`Prometo que la próxima vez ${lc(a.comida)} corre por mi cuenta.`]));
+  if(h.length)P.push(h.join(' '));
+  // deseos
+  h=[];
+  const DS={navidad:'En esta Navidad',anio:'Para este año que empieza',cumple:'En este nuevo año de vida',meses:'Para todos los meses que vienen',porque:'Para hoy y para siempre',escribir:'De todo corazón'};
+  if(has('deseo'))h.push(pick([`${DS[o]} te deseo ${lc(a.deseo)}.`,`${DS[o]} le pido a la vida que te dé ${lc(a.deseo)}. Te lo mereces.`]));
+  else h.push(pick({navidad:[`Te deseo una Navidad llena de paz, abrazos y comida rica.`],anio:[`Te deseo un año lleno de salud, risas y sueños cumplidos.`],cumple:[`Te deseo un año lleno de salud, alegría y todo lo que te haga feliz.`],meses:[`Te deseo, y nos deseo, muchos meses más como estos.`],porque:[`Te deseo días bonitos y tranquilos, de esos que te mereces.`],escribir:[`Te deseo todo lo bueno que la vida tenga para dar.`]}[o]));
+  if(has('sueno'))h.push(pick([`Y sé que vas a lograr ${lc(a.sueno)}. Yo voy a estar ahí aplaudiendo más fuerte que nadie.`,`Ojalá pronto cumplas eso que tanto quieres, ${lc(a.sueno)}. Creo en ti con todo.`]));
+  if(has('plan'))h.push(pick([`Ah, y tenemos algo pendiente: ${lc(a.plan)}. No se me olvida.`,`Y ya quiero que llegue lo que viene: ${lc(a.plan)}. Prométeme que lo hacemos pronto.`]));
+  P.push(h.join(' '));
+  // corazón
+  if(has('secreto'))P.push(pick([`Y antes de despedirme, quiero que sepas algo: ${clean(a.secreto)}.`,`Hay algo que quiero decirte desde hace tiempo: ${clean(a.secreto)}.`,`Por último, lo más importante: ${clean(a.secreto)}.`]));
+  // cierre
+  const CI={navidad:[`¡Feliz Navidad, ${ap}! Te quiero muchísimo.`,`Que esta Navidad te abrace tan fuerte como te abrazaría yo. ¡Feliz Navidad!`],anio:[`¡Feliz Año Nuevo, ${ap}! Que este año sea el mejor de todos.`,`Nos vemos en este nuevo año, que pienso llenar de momentos contigo. ¡Feliz Año!`],cumple:[`¡Feliz cumpleaños, ${ap}! Que lo disfrutes como te mereces.`,`Sopla las velas y pide algo grande. ¡Feliz cumpleaños!`],meses:[`Feliz cumplemés, ${ap}. Te amo.`,`Por muchos meses más a tu lado. Te amo.`],porque:[`Eso era todo. Bueno, no todo: te quiero mucho, ${ap}.`,`Gracias por existir, ${ap}.`],escribir:[`Gracias por leerme, ${ap}. Te quiero.`,`Guarda esta carta para los días en que lo necesites.`]};
+  P.push(pick(CI[o]));
+  P.push((o==='meses'?pick(['Con todo mi amor,','Contigo siempre,']):pick(['Con todo mi cariño,','Con mucho amor,','Un abrazo enorme,']))+'\n'+(yo||''));
+  return P.filter(Boolean).join('\n\n');
+}
+
+// ---------- vistas ----------
+function theme(o){const c=OCC[o]||OCC.cumple,r=document.documentElement.style;r.setProperty('--c1',c.c1);r.setProperty('--c2',c.c2);r.setProperty('--c3',c.c3);r.setProperty('--bg',c.bg);
+  const f=$('fall');f.innerHTML='';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent=c.fall[i%c.fall.length];s.style.left=(i*7.3%100)+'%';s.style.fontSize=(14+i%4*6)+'px';s.style.animationDuration=(9+i%5*3)+'s';s.style.animationDelay=(-i*1.7)+'s';f.appendChild(s)}}
+function envSVG(el,label){const c1=getComputedStyle(document.documentElement).getPropertyValue('--c1'),c2=getComputedStyle(document.documentElement).getPropertyValue('--c2');
+  el.innerHTML=`<svg viewBox="0 0 300 200" aria-hidden="true"><rect x="4" y="20" width="292" height="176" rx="12" fill="#fffdf8" stroke="${c1}" stroke-width="3"/><path d="M8 190 L150 100 L292 190" fill="${c2}" stroke="${c1}" stroke-width="3"/><g class="flap"><path d="M6 24 L150 120 L294 24 Z" fill="${c2}" stroke="${c1}" stroke-width="3" stroke-linejoin="round"/></g><circle cx="150" cy="118" r="20" fill="${c1}"/><path d="M150 128c-8-6-13-10-13-15a6 6 0 0 1 13-3 6 6 0 0 1 13 3c0 5-5 9-13 15z" fill="#fff"/>${label?`<text x="150" y="172" text-anchor="middle" font-family="Caveat" font-size="22" fill="${c1}"></text>`:''}</svg>`}
+function show(v){for(const s of ['vHome','vQ','vL','vR'])$(s).classList.toggle('hidden',s!==v);scrollTo(0,0)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2200)}
+
+function home(){theme(st.occ||'cumple');envSVG($('envHome'));show('vHome');
+  $('occs').innerHTML=Object.entries(OCC).map(([k,c])=>`<button class="occ" data-o="${k}" style="background:${c.c1}"><span class="i">${c.i}</span><span>${c.n}<small>${c.s}</small></span></button>`).join('');
+  $('draftNote').textContent=has('nombre')?`Tienes una carta empezada para ${clean(st.a.nombre)}. Al elegir una ocasión seguirás donde la dejaste.`:'';}
+$('occs').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;st.occ=b.dataset.o;st.edited=null;save();
+  const done=Q.every(q=>!q.req||has(q.k));if(done&&st.i>=Q.length-1)letter();else question()});
+
+function question(){theme(st.occ);show('vQ');const q=Q[st.i],m=st.occ==='meses';
+  $('qOcc').textContent=OCC[st.occ].i+' '+OCC[st.occ].n;
+  $('qNum').textContent=`Pregunta ${st.i+1} de ${Q.length}`;$('qBar').style.width=((st.i+1)/Q.length*100)+'%';
+  $('qText').textContent=(m&&q.tm)||q.t;$('qHelp').textContent=(m&&q.hm)||q.h;
+  $('qInput').value=st.a[q.k]||'';$('qInput').placeholder='Escribe aquí…';
+  $('qChips').innerHTML=(q.ch||[]).map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+  $('qBack').style.visibility=st.i?'visible':'hidden';$('qSkip').classList.toggle('hidden',!!q.req);
+  $('qNext').textContent=st.i===Q.length-1?'Crear mi carta ✨':'Siguiente';
+  setTimeout(()=>$('qInput').focus(),50)}
+function next(skip){const q=Q[st.i];const v=skip?'':$('qInput').value.trim();
+  if(q.req&&!v){toast('Esta respuesta es necesaria');$('qInput').focus();return}
+  st.a[q.k]=v;st.edited=null;if(st.i<Q.length-1){st.i++;save();question()}else{save();letter()}}
+$('qNext').onclick=()=>next(false);$('qSkip').onclick=()=>next(true);
+$('qBack').onclick=()=>{st.a[Q[st.i].k]=$('qInput').value.trim();if(st.i>0)st.i--;save();question()};
+$('qHome').onclick=()=>{st.a[Q[st.i].k]=$('qInput').value.trim();save();home()};
+$('qInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();next(false)}});
+$('qChips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){$('qInput').value=b.dataset.c;$('qInput').focus()}});
+
+function letterText(){return st.edited??generar()}
+function letter(){theme(st.occ);show('vL');$('lDeco').textContent=OCC[st.occ].i;$('lText').textContent=letterText();
+  $('lEdit').classList.add('hidden');$('lText').classList.remove('hidden');$('lEditBtn').textContent='✏️ Editar a mano';$('lShare').classList.add('hidden');
+  const p=$('lPaper');p.classList.remove('reveal');void p.offsetWidth;p.classList.add('reveal')}
+$('lOther').onclick=()=>{if(st.edited&&!$('lEdit').classList.contains('hidden'))return toast('Termina de editar primero');st.seed++;st.edited=null;save();letter()};
+$('lEditBtn').onclick=()=>{const ed=$('lEdit');if(ed.classList.contains('hidden')){ed.value=letterText();ed.classList.remove('hidden');$('lText').classList.add('hidden');$('lEditBtn').textContent='✅ Listo';ed.focus()}
+  else{st.edited=ed.value;save();$('lText').textContent=st.edited;ed.classList.add('hidden');$('lText').classList.remove('hidden');$('lEditBtn').textContent='✏️ Editar a mano';$('lShare').classList.add('hidden')}};
+$('lBack').onclick=()=>{st.i=Q.length-1;question()};
+$('lNew').onclick=()=>{st={occ:null,a:{},i:0,seed:1,edited:null};save();home()};
+function curText(){const ed=$('lEdit');if(!ed.classList.contains('hidden')){st.edited=ed.value;save()}return letterText()}
+
+// ---------- link: la carta viaja comprimida dentro del enlace ----------
+// base62: solo letras y números, para que el link no se rompa en ningún lado
+const AL='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const b64=u8=>{let n=1n;for(const x of u8)n=n*256n+BigInt(x);let s='';while(n>0n){s=AL[Number(n%62n)]+s;n/=62n}return s};
+const unb64=s=>{let n=0n;for(const c of s){const v=AL.indexOf(c);if(v<0)throw 0;n=n*62n+BigInt(v)}const o=[];while(n>255n){o.unshift(Number(n%256n));n/=256n}return Uint8Array.from(o)};
+async function pipe(u8,T){const s=new Blob([u8]).stream().pipeThrough(T);return new Uint8Array(await new Response(s).arrayBuffer())}
+async function encode(obj){const u=new TextEncoder().encode(JSON.stringify(obj));
+  if('CompressionStream' in window){try{return 'z'+b64(await pipe(u,new CompressionStream('deflate-raw')))}catch(e){}}return 'p'+b64(u)}
+async function decode(s){const t=s[0],u=unb64(s.slice(1));const raw=t==='z'?await pipe(u,new DecompressionStream('deflate-raw')):u;return JSON.parse(new TextDecoder().decode(raw))}
+const base=()=>location.href.split('#')[0].split('?')[0];
+$('lMake').onclick=async()=>{const code=await encode({o:st.occ,p:clean(st.a.nombre),t:curText()});
+  const url=base()+'#c'+code;$('lUrl').value=url;$('lShare').classList.remove('hidden');
+  $('lWa').href='https://wa.me/?text='+encodeURIComponent(`Te escribí una carta 💌 Ábrela aquí: ${url}`)};
+$('lCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('lUrl').value);toast('¡Link copiado!')}catch(e){$('lUrl').select();toast('Selecciona y copia el link')}};
+$('lUrl').onclick=e=>e.target.select();
+
+// ---------- recibir ----------
+let fromEditor=false;
+function receive(d){theme(d.o);show('vR');$('rClosed').classList.remove('hidden');$('rOpened').classList.add('hidden');
+  $('rTo').textContent=d.p?`Para ${d.p}`:'Para ti';envSVG($('envR'));$('envR').classList.remove('opened');
+  $('rDeco').textContent=(OCC[d.o]||OCC.porque).i;$('rText').textContent=d.t||'';$('rBackEdit').classList.toggle('hidden',!fromEditor)}
+function openIt(){$('envR').classList.add('opened');setTimeout(()=>{$('rClosed').classList.add('hidden');$('rOpened').classList.remove('hidden');scrollTo(0,0)},650)}
+$('rOpen').onclick=openIt;$('envR').onclick=openIt;$('envR').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIt()}};
+$('rMine').onclick=()=>{fromEditor=false;if(location.hash)history.replaceState(null,'',base());home()};
+$('rBackEdit').onclick=()=>{fromEditor=false;letter()};
+$('lPreview').onclick=()=>{fromEditor=true;receive({o:st.occ,p:clean(st.a.nombre),t:curText()})};
+
+async function route(){const h=location.hash.slice(1),q=new URLSearchParams(location.search).get('c');const code=h.startsWith('c')&&h.length>8?h.slice(1):q;
+  if(code){try{receive(await decode(code));return}catch(e){toast('No pude abrir esta carta. Revisa que el link esté completo.')}}
+  home()}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
